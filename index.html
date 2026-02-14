@@ -1,0 +1,636 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ONE SEMESTER PROJECT_SoT: PROF LUCY MBURU</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --panel: #121a33;
+      --panel2: #0f1730;
+      --text: #e9ecf5;
+      --muted: #b7c0dd;
+      --accent: #77b6ff;
+      --border: rgba(255,255,255,.10);
+      --shadow: rgba(0,0,0,.35);
+      --radius: 16px;
+      --max: 1100px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Liberation Sans", sans-serif;
+      background: radial-gradient(1200px 600px at 30% 0%, rgba(119,182,255,.18), transparent 60%),
+                  radial-gradient(900px 500px at 90% 10%, rgba(176,119,255,.14), transparent 55%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(180deg, rgba(18,26,51,.85), rgba(18,26,51,.45));
+      position: sticky;
+      top: 0;
+      backdrop-filter: blur(8px);
+      z-index: 100;
+    }
+    .topbar {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      font-weight: 700;
+      letter-spacing: .2px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 220px;
+    }
+    .brand small {
+      color: var(--muted);
+      font-weight: 600;
+      display: block;
+      letter-spacing: 0;
+    }
+    nav {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+    nav a {
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 14px;
+      padding: 6px 10px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+    }
+    nav a:hover {
+      border-color: var(--border);
+      background: rgba(255,255,255,.03);
+      color: var(--text);
+      text-decoration: none;
+    }
+    main {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 18px 16px 64px;
+    }
+    .hero {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 18px;
+      align-items: stretch;
+      margin-top: 12px;
+    }
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; }
+      nav { justify-content: flex-start; }
+    }
+    .hero-card {
+      background: rgba(18,26,51,.55);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: 0 18px 60px var(--shadow);
+      overflow: hidden;
+    }
+    .hero-content {
+      padding: 18px 18px 14px;
+    }
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: 26px;
+      line-height: 1.2;
+    }
+    .hero .summary {
+      color: var(--muted);
+      margin: 0;
+    }
+    .hero-media {
+      min-height: 210px;
+      background: url('assets/img/ZOmming3.jpg') center/cover no-repeat;
+      border-top: 1px solid var(--border);
+    }
+    .kpi {
+      display: grid;
+      gap: 10px;
+      align-content: start;
+    }
+    .kpi .mini {
+      background: rgba(18,26,51,.55);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: 0 18px 60px var(--shadow);
+    }
+    .mini h3 {
+      margin: 0 0 6px;
+      font-size: 14px;
+      color: var(--muted);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .6px;
+    }
+    .mini p {
+      margin: 0;
+      font-weight: 650;
+      font-size: 16px;
+    }
+
+    .section {
+      margin-top: 26px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255,255,255,.06);
+    }
+    .section-title {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .section-title h2 {
+      margin: 0;
+      font-size: 20px;
+    }
+    .section-summary {
+      color: var(--muted);
+      margin: 8px 0 14px;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    @media (max-width: 900px) {
+      .cards { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: rgba(18,26,51,.55);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: 0 18px 60px var(--shadow);
+      overflow: hidden;
+    }
+    .card-header {
+      padding: 14px 14px 0;
+    }
+    .card-header h3 {
+      margin: 8px 0 0;
+      font-size: 16px;
+    }
+    .card-body {
+      padding: 12px 14px 14px;
+      color: var(--muted);
+    }
+    .card-body strong { color: var(--text); }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: .3px;
+      background: rgba(119,182,255,.12);
+      border: 1px solid rgba(119,182,255,.22);
+      color: var(--text);
+    }
+    .btn {
+      display: inline-block;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(119,182,255,.35);
+      background: rgba(119,182,255,.10);
+      font-weight: 750;
+    }
+    .btn:hover {
+      background: rgba(119,182,255,.16);
+      text-decoration: none;
+    }
+    .meta {
+      margin: 10px 0 0;
+      color: var(--text);
+    }
+    img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.03);
+    }
+    ol, ul {
+      margin: 10px 0 0 18px;
+    }
+    footer {
+      margin-top: 38px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255,255,255,.06);
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .muted { color: var(--muted); }
+  </style>
+</head>
+<body>
+<header>
+  <div class="topbar">
+    <div class="brand">
+      <div>
+        TSP_LUCY_1
+        <small>One-semester project page</small>
+      </div>
+    </div>
+    <nav>
+      <a href="#sec0">Project Information</a>
+<a href="#sec1">Project Concept</a>
+<a href="#sec2">Project Proposal</a>
+<a href="#sec3">System Requirements Specification</a>
+<a href="#sec4">System Design</a>
+<a href="#sec5">System Demonstration</a>
+<a href="#sec6">Final Project Defense</a>
+<a href="#sec7">Final Project document</a>
+      <a href="#downloads">Downloads</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="hero-card">
+      <div class="hero-content">
+        <h1>ONE SEMESTER PROJECT_SoT: PROF LUCY MBURU</h1>
+        <div class="summary"><p>This module is for those doing the the single-Semester Project (September- December 2025) under my supervision</p></div>
+      </div>
+      <div class="hero-media" aria-label="Header image"></div>
+    </div>
+
+    <div class="kpi">
+      <div class="mini">
+        <h3>Quick links</h3>
+        <p><a href="#sec0">Start here</a> · <a href="#sec2">Proposal</a> · <a href="#sec3">SRS</a> · <a href="#sec4">Design</a> · <a href="#sec7">Final document</a></p>
+      </div>
+      <div class="mini">
+        <h3>Note</h3>
+        <p class="muted">This is a static webpage created from your Moodle backup. External links open in a new tab.</p>
+      </div>
+    </div>
+  </div>
+
+  
+    <section class="section" id="sec0">
+      <div class="section-title">
+        <h2>Project Information</h2>
+      </div>
+      <div class="section-summary"><p dir="ltr"><strong><img class="img-fluid" src="assets/img/Lucy_Campus.png" alt="Dr. Lucy" width="128" height="128"></strong></p>
+<p dir="ltr"><strong>Project Supervisor: </strong>Prof. Lucy Waruguru</p>
+<p dir="ltr">Total - 100 Marks</p></div>
+      <div class="cards">
+        
+        <div class="card" id="item86449">
+          <div class="card-header">
+            <span class="pill">Instructions</span>
+            <h3>General Instructions</h3>
+          </div>
+          <div class="card-body">
+            <ol>
+<li>Do not send your documents to me through email, submit all required documents using the links provided for each module.</li>
+<li>Do not resubmit your documents to me for remarking. It is important that you strictly follow my guidelines and <strong>examine the samples provided</strong> when preparing your project documents. </li>
+<li>Do not use ChatGPT or any other Gen-AI tools to develop your work. All submissions will be tested and AI-generated documents will be disqualified. Use my guidelines and sample.</li>
+<li>Once you have submitted one document, please proceed to prepare the next. Do not wait for feedback before proceeding with the subsequent documents. The feedback given for the intermediate project documents is to be used when preparing your final document.</li>
+</ol>
+            
+          </div>
+        </div>
+        
+        <div class="card" id="item110444">
+          <div class="card-header">
+            <span class="pill">Link</span>
+            <h3>Timelines</h3>
+          </div>
+          <div class="card-body">
+            <p>This generic timeline provides you with a general idea of the expected duration for each project delivrable, as well as the marks assigned to each</p>
+            <p><a class="btn" href="https://drive.google.com/file/d/1WDPPP3uWQmTqwPJz89u-ZsqrMm0_DqTn/view?usp=sharing" target="_blank" rel="noopener">Open link</a></p>
+          </div>
+        </div>
+        
+        <div class="card" id="item88026">
+          <div class="card-header">
+            <span class="pill">File</span>
+            <h3>Semester Project Schedule</h3>
+          </div>
+          <div class="card-body">
+            
+            <p><a class="btn" href="assets/files/Sep2025 Schedule.xlsx" download>Download Sep2025 Schedule.xlsx</a></p>
+          </div>
+        </div>
+        
+        <div class="card" id="item88074">
+          <div class="card-header">
+            <span class="pill">Link</span>
+            <h3>WhatsApp Group</h3>
+          </div>
+          <div class="card-body">
+            <p>Join the project collaborative group</p>
+            <p><a class="btn" href="https://chat.whatsapp.com/KXgYvWhN9GgLEHiUZCrVQs" target="_blank" rel="noopener">Open link</a></p>
+          </div>
+        </div>
+        
+      </div>
+    </section>
+    
+    <section class="section" id="sec1">
+      <div class="section-title">
+        <h2>Project Concept</h2>
+      </div>
+      <div class="section-summary"></div>
+      <div class="cards">
+        
+        <div class="card" id="item88076">
+          <div class="card-header">
+            <span class="pill">Submission</span>
+            <h3>Instructions</h3>
+          </div>
+          <div class="card-body">
+            <p dir="ltr" id="yui_3_18_1_1_1726335085940_1942">Submit your<strong> Project Title</strong> and <strong>2-4 paragraphs </strong>(maximum 300 words) of your project concept for approval before proceeding with the proposal.</p>
+<p dir="ltr">The title must contain the real-world Client Name, e.g., "Human Resource Information System (HRIS) for Jumia Enterprises"</p>
+<p dir="ltr">Clearly indicate the description of the <strong>system, the problem statement, objectives and significance</strong> of the project.</p>
+<p dir="ltr">Consult the proposal guidelines and sample proposal to understand how to structure the<strong> objectives</strong>.</p>
+<p dir="ltr" id="yui_3_18_1_1_1726335085940_1914">Clearly label your concept file as "<strong id="yui_3_18_1_1_1726335085940_1913">PROJECT IDEA - XYZ</strong>" where XYZ is your <strong>admission number with no slash mark</strong></p>
+            <p class="meta"><strong>Due</strong> 18 Oct 2025</p>
+          </div>
+        </div>
+        
+      </div>
+    </section>
+    
+    <section class="section" id="sec2">
+      <div class="section-title">
+        <h2>Project Proposal</h2>
+      </div>
+      <div class="section-summary"></div>
+      <div class="cards">
+        
+        <div class="card" id="item110436">
+          <div class="card-header">
+            <span class="pill">Link</span>
+            <h3>Proposal Guidelines</h3>
+          </div>
+          <div class="card-body">
+            <p>Read the linked Guidelines to understand how to prepare your project proposal</p>
+            <p><a class="btn" href="https://drive.google.com/file/d/1U6yn3JzAoPcCEej5bTC5gzyJdXGpAs99/view?usp=sharing" target="_blank" rel="noopener">Open link</a></p>
+          </div>
+        </div>
+        
+        <div class="card" id="item110437">
+          <div class="card-header">
+            <span class="pill">Link</span>
+            <h3>Sample Proposal Document</h3>
+          </div>
+          <div class="card-body">
+            <p>Go through the linked sample proposal to understand how to structure your own. Do not copy any of the content directly. </p>
+<p><strong>Avoid AI use</strong>, Follow this sample document</p>
+            <p><a class="btn" href="https://drive.google.com/file/d/1zXsbKl6yWS6641bIyBWvcCPQTyLJE15X/view?usp=sharing" target="_blank" rel="noopener">Open link</a></p>
+          </div>
+        </div>
+        
+        <div class="card" id="item88090">
+          <div class="card-header">
+            <span class="pill">Submission</span>
+            <h3>Submit Proposal</h3>
+          </div>
+          <div class="card-body">
+            <p dir="ltr" id="yui_3_18_1_1_1726335319047_1921">Submit your proposal document in PDF format using this assignment link before the stated deadline. </p>
+<p dir="ltr">DO NOT plagiarize an existing document. This document is marked out of 10.</p>
+<p dir="ltr"></p>
+<p dir="ltr" id="yui_3_18_1_1_1726335319047_1909">Clearly label your Proposal file as "<strong id="yui_3_18_1_1_1726335319047_1908">PROPOSAL - XYZ</strong>" where XYZ is your <strong>admission number with no slash mark</strong></p>
+            <p class="meta"><strong>Due</strong> 29 Oct 2025</p>
+          </div>
+        </div>
+        
+      </div>
+    </section>
+    
+    <section class="section" id="sec3">
+      <div class="section-title">
+        <h2>System Requirements Specification</h2>
+      </div>
+      <div class="section-summary"></div>
+      <div class="cards">
+        
+        <div class="card" id="item110438">
+          <div class="card-header">
+            <span class="pill">Link</span>
+            <h3>SRS Guidelines</h3>
+          </div>
+          <div class="card-body">
+            <p>Read the linked guidelines to understand how to develop your SRS document</p>
+            <p><a class="btn" href="https://drive.google.com/file/d/1FSe6N8sd_KeS6Tfm4qvuraqhwmFykazQ/view?usp=sharing" target="_blank" rel="noopener">Open link</a></p>
+          </div>
+        </div>
+        
+        <div class="card" id="item110439">
+          <div class="card-header">
+            <span class="pill">Link</span>
+            <h3>Sample SRS</h3>
+          </div>
+          <div class="card-body">
+            <p>Go through the linked sample SRS to understand how to structure your own. Do not copy any of the content directly.</p>
+            <p><a class="btn" href="https://drive.google.com/file/d/15bVwhRqAChf3BvvW8JF1O1QtnCm_Ofd2/view?usp=sharing" target="_blank" rel="noopener">Open link</a></p>
+          </div>
+        </div>
+        
+        <div class="card" id="item88093">
+          <div class="card-header">
+            <span class="pill">Submission</span>
+            <h3>Submit Your SRS</h3>
+          </div>
+          <div class="card-body">
+            <p>Submit your SRS document in PDF format using this assignment link before the stated deadline. DO NOT plagiarize an existing document. This document is marked out of 10.</p>
+            <p class="meta"><strong>Due</strong> 07 Nov 2025</p>
+          </div>
+        </div>
+        
+      </div>
+    </section>
+    
+    <section class="section" id="sec4">
+      <div class="section-title">
+        <h2>System Design</h2>
+      </div>
+      <div class="section-summary"></div>
+      <div class="cards">
+        
+        <div class="card" id="item96865">
+          <div class="card-header">
+            <span class="pill">Guideline</span>
+            <h3>Design Guidelines</h3>
+          </div>
+          <div class="card-body">
+            <p>N/B: These is no document specifying the style for the design document, but the guiding framework listed here and the sample should give enough guidance.</p>
+<ol>
+<li>Avoid unnecessary description of terms, just design your system. Briefly introduce the symbols you intend to use and then draw your diagrams, accompanied with a brief description of the diagrams.</li>
+<li>Stick to one methodology, whether structured design (flowcharts, ERDs) or UML (dataflow diagrams, Use cases, sequence diagrams, class diagrams).</li>
+<li>Be as comprehensive as possible, designing every detail and functional requirement of your system. Assume the person going to develop your system has absolutely no knowledge of it.</li>
+<li>Divide your design in functional design (where you focus on all your functionality, context diagram and its processes), data design (where you should provide tabulated normalization and Data dictionary details as well as ERD or class diagrams with sufficient and related tables) and interface design (where you should design your major forms and reports).</li>
+<li>The interface design assumes the system is not in place, so <strong>DO NOT USE</strong> screenshots, these will be in the user manual. Here you are required to <strong>provide hand-designed sketches</strong>.</li>
+</ol>
+            
+          </div>
+        </div>
+        
+        <div class="card" id="item110440">
+          <div class="card-header">
+            <span class="pill">Link</span>
+            <h3>Sample SDS</h3>
+          </div>
+          <div class="card-body">
+            <p>Go through the linked System Design Specification sample to understand how to structure your own. Do not copy any of the content directly.</p>
+            <p><a class="btn" href="https://drive.google.com/file/d/1pA1fB88mtSq__oo12P9FaXTV_31wtUUQ/view?usp=sharing" target="_blank" rel="noopener">Open link</a></p>
+          </div>
+        </div>
+        
+        <div class="card" id="item88096">
+          <div class="card-header">
+            <span class="pill">Submission</span>
+            <h3>Submit Your Design Document</h3>
+          </div>
+          <div class="card-body">
+            <p>Submit your SDS document in PDF format using this assignment link before the stated deadline. DO NOT plagiarize an existing document. This document is marked out of 10.</p>
+            <p class="meta"><strong>Due</strong> 15 Nov 2025</p>
+          </div>
+        </div>
+        
+      </div>
+    </section>
+    
+    <section class="section" id="sec5">
+      <div class="section-title">
+        <h2>System Demonstration</h2>
+      </div>
+      <div class="section-summary"></div>
+      <div class="cards">
+        
+        <div class="card" id="item88097">
+          <div class="card-header">
+            <span class="pill">Note</span>
+            <h3>You are required to develop your system and the ba...</h3>
+          </div>
+          <div class="card-body">
+            <p>You are required to develop your system and the back-end database, as well as to test it and to document it in a user manual. <br>You will demonstrate your system to me in 1 week after the submission deadline for your design document. <br>Ensure that you have a working system which you have developed yourself.<br>Learn to share your screen and practice the demo so that you keep time and maintain relevance. You will answer several technical questions about your system and database to demonstrate ownership.</p>
+            
+          </div>
+        </div>
+        
+      </div>
+    </section>
+    
+    <section class="section" id="sec6">
+      <div class="section-title">
+        <h2>Final Project Defense</h2>
+      </div>
+      <div class="section-summary"></div>
+      <div class="cards">
+        
+        <div class="card" id="item110441">
+          <div class="card-header">
+            <span class="pill">Link</span>
+            <h3>Presentation Instructions</h3>
+          </div>
+          <div class="card-body">
+            <p dir="ltr">The final presentations will be held on the date communicated by the project coordinator in a MEMO to all project students. </p>
+<p dir="ltr" id="yui_3_18_1_1_1726335869798_1361">Learn in advance how to use Zoom and to share your screen after introducing yourself. Check that your audio and video are in good working order, and rehearse in advance to time yourself. The rest of the details are like with the physical presentation.</p>
+<p dir="ltr">Include all the relevant sections as well as screenshots of your system and its design without being too detailed or pasting "notes" from your documents. You should be ready to demonstrate the system when asked to do so, so have it open.</p>
+<p dir="ltr"><strong>Dr. Simon Mwendia</strong> will be the panel assessor, he will offer details about the presentations. Make yourself available and ready to present starting 8AM on the stated date.</p>
+            <p><a class="btn" href="https://docs.google.com/presentation/d/1-AAbQEn_59CSzGxqoNkgsHCvL9JQP2m1lK-9Bab_d6A/edit?usp=sharing" target="_blank" rel="noopener">Open link</a></p>
+          </div>
+        </div>
+        
+        <div class="card" id="item110442">
+          <div class="card-header">
+            <span class="pill">Link</span>
+            <h3>Final Defense Marks Breakdown</h3>
+          </div>
+          <div class="card-body">
+            <p>This is a guide to understand how to prepare your slides and which areas to concentrate on</p>
+            <p><a class="btn" href="https://docs.google.com/document/d/1qLxWDfpqF_wAbdRWfg9AVE1gSCAFb7HBnZ7CRDyAQXI/edit?usp=sharing" target="_blank" rel="noopener">Open link</a></p>
+          </div>
+        </div>
+        
+      </div>
+    </section>
+    
+    <section class="section" id="sec7">
+      <div class="section-title">
+        <h2>Final Project document</h2>
+      </div>
+      <div class="section-summary"></div>
+      <div class="cards">
+        
+        <div class="card" id="item110443">
+          <div class="card-header">
+            <span class="pill">Link</span>
+            <h3>Guidelines and Sample</h3>
+          </div>
+          <div class="card-body">
+            <p dir="ltr" id="yui_3_18_1_1_1726336087825_1353">You are required to compile your project documentation into the final project documentation, with the system code as an appendix.</p>
+<p dir="ltr">The final project document should be structured into chapters and should be reported in past tense throughout. The chapters contain the amended versions of your proposal, SRS and design, as well as testing of the system (not a test plan), implementation and user manual. All the pieces should be merged and structured to read well in a "book-like" manner. Also note that since none of the Chapters is a plan, so you must report in past tense. You must also fill all expected and actual columns in your tables, e.g. actual results on your test document and actual dates on your proposal schedule and system implementation.</p>
+<p dir="ltr">Format your work appropriately and consistently using the formal guidelines. Avoid unnecessary blank spaces and inconsistent font. Make good use of the attached sample for guidance without  copying its contents directly. I have noted that some of you are not adhering to my guidelines or the sample documents when preparing your own. This will compromise your overall marks. The final document SHOULD be signed before submitting. You can create your own electronic signature for submitting the soft copy to me.</p>
+<p dir="ltr">Linked here is a sample project document that you can use when preparing your own.</p>
+<p dir="ltr">Realize that what is in Chapter 5 and 6 of the sample can be part of the <strong>Appendix</strong>, but you can also choose to adopt the format as it is.</p>
+            <p><a class="btn" href="https://drive.google.com/file/d/1zhDRxap6-wcf5AQsEGA0XxZ7gVBYyMm_/view?usp=sharing" target="_blank" rel="noopener">Open link</a></p>
+          </div>
+        </div>
+        
+        <div class="card" id="item88101">
+          <div class="card-header">
+            <span class="pill">Submission</span>
+            <h3>Submit Your Final Project Document</h3>
+          </div>
+          <div class="card-body">
+            <p dir="ltr" id="yui_3_18_1_1_1726336216080_1908">Submit your proposal document in PDF format using this assignment link before the stated deadline. </p>
+<p dir="ltr">DO NOT plagiarize an existing document. This document is marked out of 10.</p>
+<p dir="ltr"></p>
+<p dir="ltr">Clearly label your Proposal file as "<strong>FINAL - XYZ</strong>" where XYZ is your <strong>admission number with no slash mark</strong></p>
+            <p class="meta"><strong>Due</strong> 14 Dec 2025</p>
+          </div>
+        </div>
+        
+      </div>
+    </section>
+    
+
+  <section class="section" id="downloads">
+    <div class="section-title"><h2>Downloads</h2></div>
+    <div class="cards">
+      <div class="card">
+        <div class="card-header"><span class="pill">File</span><h3>Sep2025 Schedule.xlsx</h3></div>
+        <div class="card-body">
+          <p><a class="btn" href="assets/files/Sep2025 Schedule.xlsx" download>Download</a></p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><span class="pill">Image</span><h3>Lucy_Campus.png</h3></div>
+        <div class="card-body">
+          <img src="assets/img/Lucy_Campus.png" alt="Lucy Campus" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div>Generated on 2026-02-14 from “Programming Project.mbz”.</div>
+    <div class="muted">If you want, I can also generate a second page per section (multi-page site) and a README for hosting.</div>
+  </footer>
+</main>
+</body>
+</html>
